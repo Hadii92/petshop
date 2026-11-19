@@ -12,6 +12,17 @@ class Product(models.Model):
     salesman = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete = models.PROTECT)
     title = models.CharField(max_length = 255)
     description = models.TextField()
-    price = models.DecimalField(max_digits = 5, decimal_places = 2)
+    price = models.DecimalField(max_digits = 10, decimal_places = 2)
     count = models.PositiveIntegerField()
+
+class Order(models.Model):
+    customer = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    date = models.DateTimeField(auto_now_add=True)
+
+class OrderItem(models.Model):
+    order = models.ForeignKey(Order,on_delete = models.CASCADE)
+    product = models.ForeignKey(Product,on_delete = models.PROTECT)
+    quantity = models.PositiveIntegerField()
+    price = models.DecimalField(max_digits = 10, decimal_places = 2)
+
 
