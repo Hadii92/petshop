@@ -9,9 +9,8 @@ def make_get_order_detail(token):
             order_id: The id of the order
 
         Returns:
-            The current composition of the order from JSON
+            The current composition of the order from JSON, in one sentence. Title, quantity, price, etc.
         """
-
         url = f"http://127.0.0.1:8000/api/orders/{order_id}/"
         head = {"Authorization": f"Bearer {token}"}
         headers = {'Content-Type': 'application/json'}

@@ -13,10 +13,11 @@ class ProductSerializer(serializers.ModelSerializer):
 
 
 class OrderItemSerializer(serializers.ModelSerializer):
+    product_title = serializers.ReadOnlyField(source = 'product.title')
     class Meta:
         model = OrderItem
         fields = '__all__'
-        read_only_fields = ['order','price']
+        read_only_fields = ['order','price','product_title']
         extra_kwargs = {'quantity': {'min_value': 1}}
 
 class OrderSerializer(serializers.ModelSerializer):
